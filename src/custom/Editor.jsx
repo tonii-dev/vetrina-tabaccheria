@@ -4,7 +4,7 @@ import { setConfig, addCustom, updateCustom, removeCustom, duplicateCustom, send
 import { putImage, deleteImage, compressImage } from '../lib/images.js'
 import { fmtLong } from '../lib/dates.js'
 import { Card, Field, input, btn, btnDark, btnLight, Toggle } from '../ui.jsx'
-import CustomScene from './CustomScene.jsx'
+import CustomScene, { posterHasText } from './CustomScene.jsx'
 import { CalcioFields, SocialFields, WebFields } from './EditorExtra.jsx'
 import { THEMES, TEMPLATES, PRESETS, DAYS, newCustom, status, STATUS_LABEL } from './model.js'
 
@@ -200,15 +200,12 @@ function Form({ id, c, entry, config, onDeleted }) {
 
           {t === 'listino' && <ItemsEditor items={c.items} onChange={(items) => up({ items })} />}
 
-          {t === 'poster' && (
-            <Field label="Didascalia (facoltativa)"><input className={input} value={c.caption} onChange={(e) => up({ caption: e.target.value })} /></Field>
-          )}
-
           {t === 'calcio' && <CalcioFields c={c} up={up} />}
           {t === 'social' && <SocialFields c={c} up={up} config={config} />}
           {t === 'web' && <WebFields c={c} up={up} />}
 
           {!['social', 'web'].includes(t) && <ImageField c={c} onChange={up} config={config} />}
+          {t === 'poster' && <PosterFields c={c} up={up} />}
         </div>
       </Card>
 
@@ -286,6 +283,37 @@ function explainStatus(st, c) {
   if (st === 'scaduta') return `Terminata ${fmtLong(s.to)}: cambia le date per riaccenderla`
   if (st === 'fuori') return 'Accesa, ma non in questo giorno o in questa fascia oraria'
   return 'Non compare nella vetrina'
+}
+
+/** Locandina: full screen, or poster on the left with the event described on the right */
+function PosterFields({ c, up }) {
+  const side = posterHasText(c)
+  return (
+    <div className="grid gap-4 rounded-2xl bg-black/[.03] p-5">
+      <div>
+        <div className="text-[16px] font-semibold">Descrizione accanto alla locandina (facoltativa)</div>
+        <div className="text-[14px] text-black/60 mt-1">
+          {side
+            ? 'La locandina sta a sinistra, con le sue proporzioni, e la descrizione a destra. Svuota questi campi per tornare a tutto schermo.'
+            : 'Se la lasci vuota la locandina occupa tutto lo schermo. Scrivi almeno il titolo o il testo per metterla a sinistra con la descrizione a destra: ideale per le locandine verticali.'}
+        </div>
+      </div>
+      <Field label="Etichetta sopra il titolo" hint="Breve: «Sabato sera», «Ingresso libero»"><input className={input} value={c.kicker} onChange={(e) => up({ kicker: e.target.value })} /></Field>
+      <Field label="Titolo"><input className={`${input} text-[18px] font-semibold`} value={c.title} onChange={(e) => up({ title: e.target.value })} placeholder="Es. Sagra della castagna" /></Field>
+      <Field label="Testo" hint={(c.text || '').length > 420 ? 'Testo lungo: il carattere si rimpicciolisce. Meglio stare sotto le 400 lettere.' : 'Due o tre frasi sull\'evento. Vai a capo per un nuovo paragrafo.'}>
+        <textarea rows={4} className={input} value={c.text} onChange={(e) => up({ text: e.target.value })} />
+      </Field>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field label="Quando (facoltativo)"><input className={input} value={c.when || ''} onChange={(e) => up({ when: e.target.value })} placeholder="Sabato 12 dicembre, ore 21" /></Field>
+        <Field label="Dove (facoltativo)"><input className={input} value={c.where || ''} onChange={(e) => up({ where: e.target.value })} placeholder="Piazza del Municipio" /></Field>
+      </div>
+      {!side && (
+        <Field label="Didascalia sulla locandina (facoltativa)" hint="Solo a tutto schermo: una riga in basso, sopra l'immagine">
+          <input className={input} value={c.caption} onChange={(e) => up({ caption: e.target.value })} />
+        </Field>
+      )}
+    </div>
+  )
 }
 
 function ItemsEditor({ items, onChange }) {

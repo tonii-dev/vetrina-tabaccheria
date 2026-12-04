@@ -13,7 +13,7 @@ export const TEMPLATES = {
   promo:    { label: 'Promozione', hint: 'Titolo, prezzo o sconto e foto del prodotto' },
   annuncio: { label: 'Annuncio',   hint: 'Un messaggio grande: orari, chiusure, novità' },
   listino:  { label: 'Listino',    hint: 'Elenco di articoli con prezzo' },
-  poster:   { label: 'Locandina',  hint: 'Una tua immagine a tutto schermo' },
+  poster:   { label: 'Locandina',  hint: 'Una tua immagine, a tutto schermo o con la descrizione accanto' },
   calcio:   { label: 'Calcio a 5',  hint: 'Prossima partita, classifica e risultati della squadra' },
   social:   { label: 'Social',      hint: 'Pagina Instagram o Facebook con codice QR da inquadrare' },
   web:      { label: 'Pagina web',  hint: 'Incolli un link e la pagina appare sulla vetrina' },
@@ -37,9 +37,11 @@ export function newCustom(template = 'promo', patch = {}) {
     imageId: '',
     imageFit: 'contain',
     caption: '',
+    when: '', where: '', // locandina: event details beside the poster
     theme: 'rosso',
     // calcio a 5
     team: '', league: '', standings: [], results: [], matches: [],
+    feed: { on: false, url: '', time: '', place: '', fix: {} }, // automatic data from the LND (see feed.js)
     show: { next: true, table: true, results: true },
     // social
     platform: 'instagram', handle: '', url: '', gallery: [], live: false,

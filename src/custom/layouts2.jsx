@@ -1,8 +1,9 @@
-import { useMemo } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useImage } from '../lib/images.js'
 import { fmtLong } from '../lib/dates.js'
 import { qrPath, toEmbed, domainOf, normalizeUrl, sortedStandings, nextMatch, whenLabel, outcome, sameTeam } from './helpers.js'
+import { applyFeed, feedUrl, useFeeds } from './feed.js'
 
 const ease = [0.2, 0.8, 0.2, 1]
 const up = (delay = 0, y = 26) => ({ initial: { opacity: 0, y }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, ease, delay } })
@@ -44,10 +45,12 @@ function TeamBadge({ src, name, accent, size = 120 }) {
   )
 }
 
-export function Calcio({ c, th }) {
+export function Calcio({ c: raw, th }) {
+  useFeeds([feedUrl(raw)])
+  const c = applyFeed(raw)
   const logo = useImage(c.imageId)
   const next = nextMatch(c.matches)
-  const table = sortedStandings(c.standings || [])
+  const table = c.standingsOrdered ? c.standings : sortedStandings(c.standings || [])
   const results = (c.results || []).filter((r) => r.home && r.away).slice(-4).reverse()
   const show = c.show || { next: true, table: true, results: true }
   const showNext = show.next && next
@@ -159,6 +162,35 @@ function GalleryPhoto({ id, i, n }) {
   )
 }
 
+/** One line of text, never wrapped: the font shrinks until it fits the column (down to 40 px) */
+function FitLine({ text, max }) {
+  const box = useRef(null)
+  const span = useRef(null)
+  const [size, setSize] = useState(max)
+  useLayoutEffect(() => {
+    const fit = () => {
+      const b = box.current, s = span.current
+      if (!b || !s) return
+      // measure at the largest size, then scale down in proportion
+      s.style.fontSize = `${max}px`
+      const need = s.scrollWidth, room = b.clientWidth
+      const px = need > room ? Math.max(40, Math.floor(max * room / need)) : max
+      s.style.fontSize = `${px}px`
+      setSize(px)
+    }
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(box.current)
+    document.fonts?.ready.then(fit)
+    return () => ro.disconnect()
+  }, [text, max])
+  return (
+    <div ref={box} className="w-full overflow-hidden">
+      <span ref={span} className="inline-block whitespace-nowrap" style={{ fontSize: size }}>{text}</span>
+    </div>
+  )
+}
+
 export function Social({ c, th }) {
   const url = normalizeUrl(c.url)
   const gallery = (c.gallery || []).slice(0, 3)
@@ -170,8 +202,8 @@ export function Social({ c, th }) {
           style={{ background: `${th.accent}22`, color: th.accent, boxShadow: `inset 0 0 0 2px ${th.accent}55` }}>
           {c.kicker || `Seguici su ${PLATFORM[c.platform] || 'social'}`}
         </motion.div>
-        <motion.div {...up(0.1)} className="font-cond font-black leading-[0.9] tracking-tight break-words" style={{ fontSize: (c.handle || '').length > 18 ? 104 : 136 }}>
-          {c.handle || '@iltuonegozio'}
+        <motion.div {...up(0.1)} className="font-cond font-black leading-[0.9] tracking-tight">
+          <FitLine text={c.handle || '@iltuonegozio'} max={136} />
         </motion.div>
         {c.text && <motion.p {...up(0.25)} className="text-[36px] leading-snug text-white/80 max-w-[28ch]">{c.text}</motion.p>}
         {url && (

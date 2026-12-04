@@ -1,0 +1,1109 @@
+{
+ "updatedAt": "2026-12-03T14:59:44.796Z",
+ "version": 1,
+ "championship": "Serie D Calcio a 5 · Girone F",
+ "team": "Parmenidea Ascea 2026",
+ "source": {
+  "calendar": "https://campania.lnd.it/wp-content/uploads/2026/10/giorne-F.pdf",
+  "lastComunicato": {
+   "n": 27,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/11/C.U.-n.-27-C5-2026-27.pdf"
+  }
+ },
+ "fixtures": [
+  {
+   "round": 1,
+   "leg": "A",
+   "date": "2026-10-31",
+   "home": "Atletico Castel S.Lorenzo",
+   "away": "Emilio Pepe",
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "round": 1,
+   "leg": "R",
+   "date": "2027-02-06",
+   "home": "Emilio Pepe",
+   "away": "Atletico Castel S.Lorenzo"
+  },
+  {
+   "round": 1,
+   "leg": "A",
+   "date": "2026-10-31",
+   "home": "Auletta",
+   "away": "Pertosana",
+   "hg": 1,
+   "ag": 3
+  },
+  {
+   "round": 1,
+   "leg": "R",
+   "date": "2027-02-06",
+   "home": "Pertosana",
+   "away": "Auletta"
+  },
+  {
+   "round": 1,
+   "leg": "A",
+   "date": "2026-10-31",
+   "home": "Casalbuono",
+   "away": "Corleto Monforte",
+   "hg": 6,
+   "ag": 7
+  },
+  {
+   "round": 1,
+   "leg": "R",
+   "date": "2027-02-06",
+   "home": "Corleto Monforte",
+   "away": "Casalbuono"
+  },
+  {
+   "round": 1,
+   "leg": "A",
+   "date": "2026-10-31",
+   "home": "Caselle",
+   "away": "Romagnano al Monte",
+   "hg": 13,
+   "ag": 7
+  },
+  {
+   "round": 1,
+   "leg": "R",
+   "date": "2027-02-06",
+   "home": "Romagnano al Monte",
+   "away": "Caselle"
+  },
+  {
+   "round": 1,
+   "leg": "A",
+   "date": "2026-11-01",
+   "home": "Parmenidea Ascea 2026",
+   "away": "Atletico San Gregorio",
+   "hg": 2,
+   "ag": 1
+  },
+  {
+   "round": 1,
+   "leg": "R",
+   "date": "2027-02-06",
+   "home": "Atletico San Gregorio",
+   "away": "Parmenidea Ascea 2026"
+  },
+  {
+   "round": 1,
+   "leg": "A",
+   "date": "2026-11-02",
+   "home": "S.C. Porto Infreschi",
+   "away": "Sanrufese",
+   "hg": 3,
+   "ag": 7
+  },
+  {
+   "round": 1,
+   "leg": "R",
+   "date": "2027-02-06",
+   "home": "Sanrufese",
+   "away": "S.C. Porto Infreschi"
+  },
+  {
+   "round": 2,
+   "leg": "A",
+   "date": "2026-11-07",
+   "home": "Atletico San Gregorio",
+   "away": "S.C. Porto Infreschi",
+   "hg": 5,
+   "ag": 3
+  },
+  {
+   "round": 2,
+   "leg": "R",
+   "date": "2027-02-13",
+   "home": "S.C. Porto Infreschi",
+   "away": "Atletico San Gregorio"
+  },
+  {
+   "round": 2,
+   "leg": "A",
+   "date": "2026-11-08",
+   "home": "Corleto Monforte",
+   "away": "Atletico Castel S.Lorenzo",
+   "hg": 4,
+   "ag": 3
+  },
+  {
+   "round": 2,
+   "leg": "R",
+   "date": "2027-02-13",
+   "home": "Atletico Castel S.Lorenzo",
+   "away": "Corleto Monforte"
+  },
+  {
+   "round": 2,
+   "leg": "A",
+   "date": "2026-11-07",
+   "home": "Emilio Pepe",
+   "away": "Auletta",
+   "hg": 4,
+   "ag": 7
+  },
+  {
+   "round": 2,
+   "leg": "R",
+   "date": "2027-02-13",
+   "home": "Auletta",
+   "away": "Emilio Pepe"
+  },
+  {
+   "round": 2,
+   "leg": "A",
+   "date": "2026-11-08",
+   "home": "Pertosana",
+   "away": "Caselle",
+   "hg": 9,
+   "ag": 6
+  },
+  {
+   "round": 2,
+   "leg": "R",
+   "date": "2027-02-13",
+   "home": "Caselle",
+   "away": "Pertosana"
+  },
+  {
+   "round": 2,
+   "leg": "A",
+   "date": "2026-11-08",
+   "home": "Romagnano al Monte",
+   "away": "Parmenidea Ascea 2026",
+   "hg": 5,
+   "ag": 6
+  },
+  {
+   "round": 2,
+   "leg": "R",
+   "date": "2027-02-13",
+   "home": "Parmenidea Ascea 2026",
+   "away": "Romagnano al Monte"
+  },
+  {
+   "round": 2,
+   "leg": "A",
+   "date": "2026-11-06",
+   "home": "Sanrufese",
+   "away": "Casalbuono",
+   "hg": 6,
+   "ag": 5
+  },
+  {
+   "round": 2,
+   "leg": "R",
+   "date": "2027-02-13",
+   "home": "Casalbuono",
+   "away": "Sanrufese"
+  },
+  {
+   "round": 3,
+   "leg": "A",
+   "date": "2026-11-14",
+   "home": "Atletico Castel S.Lorenzo",
+   "away": "Sanrufese",
+   "hg": 2,
+   "ag": 3
+  },
+  {
+   "round": 3,
+   "leg": "R",
+   "date": "2027-02-20",
+   "home": "Sanrufese",
+   "away": "Atletico Castel S.Lorenzo"
+  },
+  {
+   "round": 3,
+   "leg": "A",
+   "date": "2026-11-14",
+   "home": "Auletta",
+   "away": "Corleto Monforte",
+   "hg": 6,
+   "ag": 1
+  },
+  {
+   "round": 3,
+   "leg": "R",
+   "date": "2027-02-20",
+   "home": "Corleto Monforte",
+   "away": "Auletta"
+  },
+  {
+   "round": 3,
+   "leg": "A",
+   "date": "2026-11-14",
+   "home": "Casalbuono",
+   "away": "S.C. Porto Infreschi",
+   "hg": 4,
+   "ag": 2
+  },
+  {
+   "round": 3,
+   "leg": "R",
+   "date": "2027-02-20",
+   "home": "S.C. Porto Infreschi",
+   "away": "Casalbuono"
+  },
+  {
+   "round": 3,
+   "leg": "A",
+   "date": "2026-11-15",
+   "home": "Caselle",
+   "away": "Emilio Pepe",
+   "hg": 11,
+   "ag": 3
+  },
+  {
+   "round": 3,
+   "leg": "R",
+   "date": "2027-02-20",
+   "home": "Emilio Pepe",
+   "away": "Caselle"
+  },
+  {
+   "round": 3,
+   "leg": "A",
+   "date": "2026-11-15",
+   "home": "Parmenidea Ascea 2026",
+   "away": "Pertosana",
+   "hg": 8,
+   "ag": 1
+  },
+  {
+   "round": 3,
+   "leg": "R",
+   "date": "2027-02-20",
+   "home": "Pertosana",
+   "away": "Parmenidea Ascea 2026"
+  },
+  {
+   "round": 3,
+   "leg": "A",
+   "date": "2026-11-15",
+   "home": "Romagnano al Monte",
+   "away": "Atletico San Gregorio",
+   "hg": 4,
+   "ag": 1
+  },
+  {
+   "round": 3,
+   "leg": "R",
+   "date": "2027-02-20",
+   "home": "Atletico San Gregorio",
+   "away": "Romagnano al Monte"
+  },
+  {
+   "round": 4,
+   "leg": "A",
+   "date": "2026-11-21",
+   "home": "Atletico San Gregorio",
+   "away": "Casalbuono",
+   "hg": 2,
+   "ag": 5
+  },
+  {
+   "round": 4,
+   "leg": "R",
+   "date": "2027-02-27",
+   "home": "Casalbuono",
+   "away": "Atletico San Gregorio"
+  },
+  {
+   "round": 4,
+   "leg": "A",
+   "date": "2026-11-22",
+   "home": "Corleto Monforte",
+   "away": "Caselle",
+   "hg": 4,
+   "ag": 10
+  },
+  {
+   "round": 4,
+   "leg": "R",
+   "date": "2027-02-27",
+   "home": "Caselle",
+   "away": "Corleto Monforte"
+  },
+  {
+   "round": 4,
+   "leg": "A",
+   "date": "2026-11-21",
+   "home": "Emilio Pepe",
+   "away": "Parmenidea Ascea 2026",
+   "hg": 3,
+   "ag": 5
+  },
+  {
+   "round": 4,
+   "leg": "R",
+   "date": "2027-02-27",
+   "home": "Parmenidea Ascea 2026",
+   "away": "Emilio Pepe"
+  },
+  {
+   "round": 4,
+   "leg": "A",
+   "date": "2026-11-22",
+   "home": "Pertosana",
+   "away": "Romagnano al Monte",
+   "hg": 7,
+   "ag": 9
+  },
+  {
+   "round": 4,
+   "leg": "R",
+   "date": "2027-02-27",
+   "home": "Romagnano al Monte",
+   "away": "Pertosana"
+  },
+  {
+   "round": 4,
+   "leg": "A",
+   "date": "2026-11-22",
+   "home": "S.C. Porto Infreschi",
+   "away": "Atletico Castel S.Lorenzo",
+   "hg": 4,
+   "ag": 9
+  },
+  {
+   "round": 4,
+   "leg": "R",
+   "date": "2027-02-27",
+   "home": "Atletico Castel S.Lorenzo",
+   "away": "S.C. Porto Infreschi"
+  },
+  {
+   "round": 4,
+   "leg": "A",
+   "date": "2026-11-20",
+   "home": "Sanrufese",
+   "away": "Auletta",
+   "hg": 6,
+   "ag": 1
+  },
+  {
+   "round": 4,
+   "leg": "R",
+   "date": "2027-02-27",
+   "home": "Auletta",
+   "away": "Sanrufese"
+  },
+  {
+   "round": 5,
+   "leg": "A",
+   "date": "2026-12-05",
+   "home": "Atletico Castel S.Lorenzo",
+   "away": "Casalbuono"
+  },
+  {
+   "round": 5,
+   "leg": "R",
+   "date": "2027-03-06",
+   "home": "Casalbuono",
+   "away": "Atletico Castel S.Lorenzo"
+  },
+  {
+   "round": 5,
+   "leg": "A",
+   "date": "2026-12-05",
+   "home": "Auletta",
+   "away": "S.C. Porto Infreschi"
+  },
+  {
+   "round": 5,
+   "leg": "R",
+   "date": "2027-03-06",
+   "home": "S.C. Porto Infreschi",
+   "away": "Auletta"
+  },
+  {
+   "round": 5,
+   "leg": "A",
+   "date": "2026-12-05",
+   "home": "Caselle",
+   "away": "Sanrufese"
+  },
+  {
+   "round": 5,
+   "leg": "R",
+   "date": "2027-03-06",
+   "home": "Sanrufese",
+   "away": "Caselle"
+  },
+  {
+   "round": 5,
+   "leg": "A",
+   "date": "2026-12-05",
+   "home": "Parmenidea Ascea 2026",
+   "away": "Corleto Monforte"
+  },
+  {
+   "round": 5,
+   "leg": "R",
+   "date": "2027-03-06",
+   "home": "Corleto Monforte",
+   "away": "Parmenidea Ascea 2026"
+  },
+  {
+   "round": 5,
+   "leg": "A",
+   "date": "2026-12-05",
+   "home": "Pertosana",
+   "away": "Atletico San Gregorio"
+  },
+  {
+   "round": 5,
+   "leg": "R",
+   "date": "2027-03-06",
+   "home": "Atletico San Gregorio",
+   "away": "Pertosana"
+  },
+  {
+   "round": 5,
+   "leg": "A",
+   "date": "2026-12-05",
+   "home": "Romagnano al Monte",
+   "away": "Emilio Pepe"
+  },
+  {
+   "round": 5,
+   "leg": "R",
+   "date": "2027-03-06",
+   "home": "Emilio Pepe",
+   "away": "Romagnano al Monte"
+  },
+  {
+   "round": 6,
+   "leg": "A",
+   "date": "2026-12-12",
+   "home": "Atletico San Gregorio",
+   "away": "Atletico Castel S.Lorenzo"
+  },
+  {
+   "round": 6,
+   "leg": "R",
+   "date": "2027-03-13",
+   "home": "Atletico Castel S.Lorenzo",
+   "away": "Atletico San Gregorio"
+  },
+  {
+   "round": 6,
+   "leg": "A",
+   "date": "2026-12-12",
+   "home": "Casalbuono",
+   "away": "Auletta"
+  },
+  {
+   "round": 6,
+   "leg": "R",
+   "date": "2027-03-13",
+   "home": "Auletta",
+   "away": "Casalbuono"
+  },
+  {
+   "round": 6,
+   "leg": "A",
+   "date": "2026-12-12",
+   "home": "Corleto Monforte",
+   "away": "Romagnano al Monte"
+  },
+  {
+   "round": 6,
+   "leg": "R",
+   "date": "2027-03-13",
+   "home": "Romagnano al Monte",
+   "away": "Corleto Monforte"
+  },
+  {
+   "round": 6,
+   "leg": "A",
+   "date": "2026-12-12",
+   "home": "Emilio Pepe",
+   "away": "Pertosana"
+  },
+  {
+   "round": 6,
+   "leg": "R",
+   "date": "2027-03-13",
+   "home": "Pertosana",
+   "away": "Emilio Pepe"
+  },
+  {
+   "round": 6,
+   "leg": "A",
+   "date": "2026-12-12",
+   "home": "S.C. Porto Infreschi",
+   "away": "Caselle"
+  },
+  {
+   "round": 6,
+   "leg": "R",
+   "date": "2027-03-13",
+   "home": "Caselle",
+   "away": "S.C. Porto Infreschi"
+  },
+  {
+   "round": 6,
+   "leg": "A",
+   "date": "2026-12-12",
+   "home": "Sanrufese",
+   "away": "Parmenidea Ascea 2026"
+  },
+  {
+   "round": 6,
+   "leg": "R",
+   "date": "2027-03-13",
+   "home": "Parmenidea Ascea 2026",
+   "away": "Sanrufese"
+  },
+  {
+   "round": 7,
+   "leg": "A",
+   "date": "2026-12-19",
+   "home": "Auletta",
+   "away": "Atletico Castel S.Lorenzo"
+  },
+  {
+   "round": 7,
+   "leg": "R",
+   "date": "2027-03-20",
+   "home": "Atletico Castel S.Lorenzo",
+   "away": "Auletta"
+  },
+  {
+   "round": 7,
+   "leg": "A",
+   "date": "2026-12-19",
+   "home": "Caselle",
+   "away": "Casalbuono"
+  },
+  {
+   "round": 7,
+   "leg": "R",
+   "date": "2027-03-20",
+   "home": "Casalbuono",
+   "away": "Caselle"
+  },
+  {
+   "round": 7,
+   "leg": "A",
+   "date": "2026-12-19",
+   "home": "Emilio Pepe",
+   "away": "Atletico San Gregorio"
+  },
+  {
+   "round": 7,
+   "leg": "R",
+   "date": "2027-03-20",
+   "home": "Atletico San Gregorio",
+   "away": "Emilio Pepe"
+  },
+  {
+   "round": 7,
+   "leg": "A",
+   "date": "2026-12-19",
+   "home": "Parmenidea Ascea 2026",
+   "away": "S.C. Porto Infreschi"
+  },
+  {
+   "round": 7,
+   "leg": "R",
+   "date": "2027-03-20",
+   "home": "S.C. Porto Infreschi",
+   "away": "Parmenidea Ascea 2026"
+  },
+  {
+   "round": 7,
+   "leg": "A",
+   "date": "2026-12-19",
+   "home": "Pertosana",
+   "away": "Corleto Monforte"
+  },
+  {
+   "round": 7,
+   "leg": "R",
+   "date": "2027-03-20",
+   "home": "Corleto Monforte",
+   "away": "Pertosana"
+  },
+  {
+   "round": 7,
+   "leg": "A",
+   "date": "2026-12-19",
+   "home": "Romagnano al Monte",
+   "away": "Sanrufese"
+  },
+  {
+   "round": 7,
+   "leg": "R",
+   "date": "2027-03-20",
+   "home": "Sanrufese",
+   "away": "Romagnano al Monte"
+  },
+  {
+   "round": 8,
+   "leg": "A",
+   "date": "2027-01-09",
+   "home": "Atletico Castel S.Lorenzo",
+   "away": "Caselle"
+  },
+  {
+   "round": 8,
+   "leg": "R",
+   "date": "2027-04-03",
+   "home": "Caselle",
+   "away": "Atletico Castel S.Lorenzo"
+  },
+  {
+   "round": 8,
+   "leg": "A",
+   "date": "2027-01-09",
+   "home": "Atletico San Gregorio",
+   "away": "Auletta"
+  },
+  {
+   "round": 8,
+   "leg": "R",
+   "date": "2027-04-03",
+   "home": "Auletta",
+   "away": "Atletico San Gregorio"
+  },
+  {
+   "round": 8,
+   "leg": "A",
+   "date": "2027-01-09",
+   "home": "Casalbuono",
+   "away": "Parmenidea Ascea 2026"
+  },
+  {
+   "round": 8,
+   "leg": "R",
+   "date": "2027-04-03",
+   "home": "Parmenidea Ascea 2026",
+   "away": "Casalbuono"
+  },
+  {
+   "round": 8,
+   "leg": "A",
+   "date": "2027-01-09",
+   "home": "Corleto Monforte",
+   "away": "Emilio Pepe"
+  },
+  {
+   "round": 8,
+   "leg": "R",
+   "date": "2027-04-03",
+   "home": "Emilio Pepe",
+   "away": "Corleto Monforte"
+  },
+  {
+   "round": 8,
+   "leg": "A",
+   "date": "2027-01-09",
+   "home": "S.C. Porto Infreschi",
+   "away": "Romagnano al Monte"
+  },
+  {
+   "round": 8,
+   "leg": "R",
+   "date": "2027-04-03",
+   "home": "Romagnano al Monte",
+   "away": "S.C. Porto Infreschi"
+  },
+  {
+   "round": 8,
+   "leg": "A",
+   "date": "2027-01-09",
+   "home": "Sanrufese",
+   "away": "Pertosana"
+  },
+  {
+   "round": 8,
+   "leg": "R",
+   "date": "2027-04-03",
+   "home": "Pertosana",
+   "away": "Sanrufese"
+  },
+  {
+   "round": 9,
+   "leg": "A",
+   "date": "2027-01-16",
+   "home": "Caselle",
+   "away": "Auletta"
+  },
+  {
+   "round": 9,
+   "leg": "R",
+   "date": "2027-04-10",
+   "home": "Auletta",
+   "away": "Caselle"
+  },
+  {
+   "round": 9,
+   "leg": "A",
+   "date": "2027-01-16",
+   "home": "Corleto Monforte",
+   "away": "Atletico San Gregorio"
+  },
+  {
+   "round": 9,
+   "leg": "R",
+   "date": "2027-04-10",
+   "home": "Atletico San Gregorio",
+   "away": "Corleto Monforte"
+  },
+  {
+   "round": 9,
+   "leg": "A",
+   "date": "2027-01-16",
+   "home": "Emilio Pepe",
+   "away": "Sanrufese"
+  },
+  {
+   "round": 9,
+   "leg": "R",
+   "date": "2027-04-10",
+   "home": "Sanrufese",
+   "away": "Emilio Pepe"
+  },
+  {
+   "round": 9,
+   "leg": "A",
+   "date": "2027-01-16",
+   "home": "Parmenidea Ascea 2026",
+   "away": "Atletico Castel S.Lorenzo"
+  },
+  {
+   "round": 9,
+   "leg": "R",
+   "date": "2027-04-10",
+   "home": "Atletico Castel S.Lorenzo",
+   "away": "Parmenidea Ascea 2026"
+  },
+  {
+   "round": 9,
+   "leg": "A",
+   "date": "2027-01-16",
+   "home": "Pertosana",
+   "away": "S.C. Porto Infreschi"
+  },
+  {
+   "round": 9,
+   "leg": "R",
+   "date": "2027-04-10",
+   "home": "S.C. Porto Infreschi",
+   "away": "Pertosana"
+  },
+  {
+   "round": 9,
+   "leg": "A",
+   "date": "2027-01-16",
+   "home": "Romagnano al Monte",
+   "away": "Casalbuono"
+  },
+  {
+   "round": 9,
+   "leg": "R",
+   "date": "2027-04-10",
+   "home": "Casalbuono",
+   "away": "Romagnano al Monte"
+  },
+  {
+   "round": 10,
+   "leg": "A",
+   "date": "2027-01-23",
+   "home": "Atletico Castel S.Lorenzo",
+   "away": "Romagnano al Monte"
+  },
+  {
+   "round": 10,
+   "leg": "R",
+   "date": "2027-04-17",
+   "home": "Romagnano al Monte",
+   "away": "Atletico Castel S.Lorenzo"
+  },
+  {
+   "round": 10,
+   "leg": "A",
+   "date": "2027-01-23",
+   "home": "Auletta",
+   "away": "Parmenidea Ascea 2026"
+  },
+  {
+   "round": 10,
+   "leg": "R",
+   "date": "2027-04-17",
+   "home": "Parmenidea Ascea 2026",
+   "away": "Auletta"
+  },
+  {
+   "round": 10,
+   "leg": "A",
+   "date": "2027-01-23",
+   "home": "Casalbuono",
+   "away": "Pertosana"
+  },
+  {
+   "round": 10,
+   "leg": "R",
+   "date": "2027-04-17",
+   "home": "Pertosana",
+   "away": "Casalbuono"
+  },
+  {
+   "round": 10,
+   "leg": "A",
+   "date": "2027-01-23",
+   "home": "Caselle",
+   "away": "Atletico San Gregorio"
+  },
+  {
+   "round": 10,
+   "leg": "R",
+   "date": "2027-04-17",
+   "home": "Atletico San Gregorio",
+   "away": "Caselle"
+  },
+  {
+   "round": 10,
+   "leg": "A",
+   "date": "2027-01-23",
+   "home": "S.C. Porto Infreschi",
+   "away": "Emilio Pepe"
+  },
+  {
+   "round": 10,
+   "leg": "R",
+   "date": "2027-04-17",
+   "home": "Emilio Pepe",
+   "away": "S.C. Porto Infreschi"
+  },
+  {
+   "round": 10,
+   "leg": "A",
+   "date": "2027-01-23",
+   "home": "Sanrufese",
+   "away": "Corleto Monforte"
+  },
+  {
+   "round": 10,
+   "leg": "R",
+   "date": "2027-04-17",
+   "home": "Corleto Monforte",
+   "away": "Sanrufese"
+  },
+  {
+   "round": 11,
+   "leg": "A",
+   "date": "2027-01-30",
+   "home": "Atletico San Gregorio",
+   "away": "Sanrufese"
+  },
+  {
+   "round": 11,
+   "leg": "R",
+   "date": "2027-04-24",
+   "home": "Sanrufese",
+   "away": "Atletico San Gregorio"
+  },
+  {
+   "round": 11,
+   "leg": "A",
+   "date": "2027-01-30",
+   "home": "Corleto Monforte",
+   "away": "S.C. Porto Infreschi"
+  },
+  {
+   "round": 11,
+   "leg": "R",
+   "date": "2027-04-24",
+   "home": "S.C. Porto Infreschi",
+   "away": "Corleto Monforte"
+  },
+  {
+   "round": 11,
+   "leg": "A",
+   "date": "2027-01-30",
+   "home": "Emilio Pepe",
+   "away": "Casalbuono"
+  },
+  {
+   "round": 11,
+   "leg": "R",
+   "date": "2027-04-24",
+   "home": "Casalbuono",
+   "away": "Emilio Pepe"
+  },
+  {
+   "round": 11,
+   "leg": "A",
+   "date": "2027-01-30",
+   "home": "Parmenidea Ascea 2026",
+   "away": "Caselle"
+  },
+  {
+   "round": 11,
+   "leg": "R",
+   "date": "2027-04-24",
+   "home": "Caselle",
+   "away": "Parmenidea Ascea 2026"
+  },
+  {
+   "round": 11,
+   "leg": "A",
+   "date": "2027-01-30",
+   "home": "Pertosana",
+   "away": "Atletico Castel S.Lorenzo"
+  },
+  {
+   "round": 11,
+   "leg": "R",
+   "date": "2027-04-24",
+   "home": "Atletico Castel S.Lorenzo",
+   "away": "Pertosana"
+  },
+  {
+   "round": 11,
+   "leg": "A",
+   "date": "2027-01-30",
+   "home": "Romagnano al Monte",
+   "away": "Auletta"
+  },
+  {
+   "round": 11,
+   "leg": "R",
+   "date": "2027-04-24",
+   "home": "Auletta",
+   "away": "Romagnano al Monte"
+  }
+ ],
+ "standings": [
+  {
+   "team": "Sanrufese",
+   "pt": 12,
+   "g": 4,
+   "v": 4,
+   "n": 0,
+   "p": 0,
+   "gf": 22,
+   "gs": 11
+  },
+  {
+   "team": "Parmenidea Ascea 2026",
+   "pt": 12,
+   "g": 4,
+   "v": 4,
+   "n": 0,
+   "p": 0,
+   "gf": 21,
+   "gs": 10
+  },
+  {
+   "team": "Caselle",
+   "pt": 9,
+   "g": 4,
+   "v": 3,
+   "n": 0,
+   "p": 1,
+   "gf": 40,
+   "gs": 23
+  },
+  {
+   "team": "Auletta",
+   "pt": 6,
+   "g": 4,
+   "v": 2,
+   "n": 0,
+   "p": 2,
+   "gf": 15,
+   "gs": 14
+  },
+  {
+   "team": "Romagnano al Monte",
+   "pt": 6,
+   "g": 4,
+   "v": 2,
+   "n": 0,
+   "p": 2,
+   "gf": 25,
+   "gs": 27
+  },
+  {
+   "team": "Pertosana",
+   "pt": 6,
+   "g": 4,
+   "v": 2,
+   "n": 0,
+   "p": 2,
+   "gf": 20,
+   "gs": 24
+  },
+  {
+   "team": "Corleto Monforte",
+   "pt": 6,
+   "g": 4,
+   "v": 2,
+   "n": 0,
+   "p": 2,
+   "gf": 16,
+   "gs": 25
+  },
+  {
+   "team": "Casalbuono",
+   "pt": 6,
+   "g": 4,
+   "v": 2,
+   "n": 0,
+   "p": 2,
+   "gf": 20,
+   "gs": 17
+  },
+  {
+   "team": "Emilio Pepe",
+   "pt": 3,
+   "g": 4,
+   "v": 1,
+   "n": 0,
+   "p": 3,
+   "gf": 13,
+   "gs": 25
+  },
+  {
+   "team": "Atletico San Gregorio",
+   "pt": 3,
+   "g": 4,
+   "v": 1,
+   "n": 0,
+   "p": 3,
+   "gf": 9,
+   "gs": 14
+  },
+  {
+   "team": "Atletico Castel S.Lorenzo",
+   "pt": 3,
+   "g": 4,
+   "v": 1,
+   "n": 0,
+   "p": 3,
+   "gf": 16,
+   "gs": 14
+  },
+  {
+   "team": "S.C. Porto Infreschi",
+   "pt": 0,
+   "g": 4,
+   "v": 0,
+   "n": 0,
+   "p": 4,
+   "gf": 12,
+   "gs": 25
+  }
+ ]
+}

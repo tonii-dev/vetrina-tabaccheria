@@ -1,0 +1,313 @@
+{
+ "comunicati": {
+  "https://campania.lnd.it/comunicato-ufficiale-n-27-c5-del-26-11-2026/": {
+   "n": 27,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/11/C.U.-n.-27-C5-2026-27.pdf",
+   "rows": [
+    {
+     "round": 4,
+     "leg": "A",
+     "home": "ATLETICO SAN GREGORIO",
+     "away": "CASALBUONO",
+     "hg": 2,
+     "ag": 5
+    },
+    {
+     "round": 4,
+     "leg": "A",
+     "home": "CORLETO MONFORTE",
+     "away": "CASELLE",
+     "hg": 4,
+     "ag": 10,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 4,
+     "leg": "A",
+     "home": "EMILIO PEPE",
+     "away": "PARMENIDEA ASCEA 2026",
+     "hg": 3,
+     "ag": 5
+    },
+    {
+     "round": 4,
+     "leg": "A",
+     "home": "PERTOSANA",
+     "away": "ROMAGNANO AL MONTE",
+     "hg": 7,
+     "ag": 9,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 4,
+     "leg": "A",
+     "home": "S.C. PORTO INFRESCHI",
+     "away": "ATLETICO CASTEL S.LORENZO",
+     "hg": 4,
+     "ag": 9,
+     "date": "2026-11-22"
+    },
+    {
+     "round": 4,
+     "leg": "A",
+     "home": "SANRUFESE",
+     "away": "AULETTA",
+     "hg": 6,
+     "ag": 1,
+     "date": "2026-11-20"
+    }
+   ]
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-26-c5-del-19-11-2026/": {
+   "n": 26,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/11/C.U.-n.-26-C5-2026-27-1.pdf",
+   "rows": [
+    {
+     "round": 3,
+     "leg": "A",
+     "home": "ATLETICO CASTEL S.LORENZO",
+     "away": "SANRUFESE",
+     "hg": 2,
+     "ag": 3
+    },
+    {
+     "round": 3,
+     "leg": "A",
+     "home": "AULETTA",
+     "away": "CORLETO MONFORTE",
+     "hg": 6,
+     "ag": 1
+    },
+    {
+     "round": 3,
+     "leg": "A",
+     "home": "CASALBUONO",
+     "away": "S.C. PORTO INFRESCHI",
+     "hg": 4,
+     "ag": 2
+    },
+    {
+     "round": 3,
+     "leg": "A",
+     "home": "CASELLE",
+     "away": "EMILIO PEPE",
+     "hg": 11,
+     "ag": 3,
+     "date": "2026-11-15"
+    },
+    {
+     "round": 3,
+     "leg": "A",
+     "home": "PARMENIDEA ASCEA 2026",
+     "away": "PERTOSANA",
+     "hg": 8,
+     "ag": 1,
+     "date": "2026-11-15"
+    },
+    {
+     "round": 3,
+     "leg": "A",
+     "home": "ROMAGNANO AL MONTE",
+     "away": "ATLETICO SAN GREGORIO",
+     "hg": 4,
+     "ag": 1,
+     "date": "2026-11-15"
+    }
+   ]
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-25-c5-del-12-11-2026/": {
+   "n": 25,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/11/C.U.-n.-25-C5-2026-27.pdf",
+   "rows": [
+    {
+     "round": 2,
+     "leg": "A",
+     "home": "ATLETICO SAN GREGORIO",
+     "away": "S.C. PORTO INFRESCHI",
+     "hg": 5,
+     "ag": 3
+    },
+    {
+     "round": 2,
+     "leg": "A",
+     "home": "CORLETO MONFORTE",
+     "away": "ATLETICO CASTEL S.LORENZO",
+     "hg": 4,
+     "ag": 3,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 2,
+     "leg": "A",
+     "home": "EMILIO PEPE",
+     "away": "AULETTA",
+     "hg": 4,
+     "ag": 7
+    },
+    {
+     "round": 2,
+     "leg": "A",
+     "home": "PERTOSANA",
+     "away": "CASELLE",
+     "hg": 9,
+     "ag": 6,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 2,
+     "leg": "A",
+     "home": "ROMAGNANO AL MONTE",
+     "away": "PARMENIDEA ASCEA 2026",
+     "hg": 5,
+     "ag": 6,
+     "date": "2026-11-08"
+    },
+    {
+     "round": 2,
+     "leg": "A",
+     "home": "SANRUFESE",
+     "away": "CASALBUONO",
+     "hg": 6,
+     "ag": 5,
+     "date": "2026-11-06"
+    }
+   ]
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-24-c5-del-05-11-2026/": {
+   "n": 24,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/11/C.U.-n.-24-C5-2026-27.pdf",
+   "rows": [
+    {
+     "round": 1,
+     "leg": "A",
+     "home": "ATLETICO CASTEL S.LORENZO",
+     "away": "EMILIO PEPE",
+     "hg": 2,
+     "ag": 3
+    },
+    {
+     "round": 1,
+     "leg": "A",
+     "home": "AULETTA",
+     "away": "PERTOSANA",
+     "hg": 1,
+     "ag": 3
+    },
+    {
+     "round": 1,
+     "leg": "A",
+     "home": "CASALBUONO",
+     "away": "CORLETO MONFORTE",
+     "hg": 6,
+     "ag": 7
+    },
+    {
+     "round": 1,
+     "leg": "A",
+     "home": "CASELLE",
+     "away": "ROMAGNANO AL MONTE",
+     "hg": 13,
+     "ag": 7
+    },
+    {
+     "round": 1,
+     "leg": "A",
+     "home": "PARMENIDEA ASCEA 2026",
+     "away": "ATLETICO SAN GREGORIO",
+     "hg": 2,
+     "ag": 1,
+     "date": "2026-11-01"
+    },
+    {
+     "round": 1,
+     "leg": "A",
+     "home": "S.C. PORTO INFRESCHI",
+     "away": "SANRUFESE",
+     "hg": 3,
+     "ag": 7,
+     "date": "2026-11-02"
+    }
+   ]
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-23-c5-del-29-10-2026/": {
+   "n": 23,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/10/C.U.-n.-23-C5-2026-27-1.pdf",
+   "rows": []
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-22-c5-del-26-10-2026/": {
+   "n": 22,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/10/C.U.-n.-22-C5-2026-27.pdf",
+   "rows": []
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-20-c5-del-22-10-2026-2/": {
+   "n": 21,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/10/C.U.-n.-21-C5-2026-27.pdf",
+   "rows": []
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-20-c5-del-22-10-2026/": {
+   "n": 20,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/10/C.U.-n.-20-C5-2026-27.pdf",
+   "rows": []
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-19-c5-del-19-10-2026/": {
+   "n": 19,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/10/C.U.-n.-19-C5-2026-27.pdf",
+   "rows": []
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-18-c5-del-15-10-2026/": {
+   "n": 18,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/10/C.U.-n.-18-C5-2026-27.pdf",
+   "rows": []
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-17-c5-del-08-10-2026/": {
+   "n": 17,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/10/C.U.-n.-17-C5-2026-27.pdf",
+   "rows": []
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-16-c5-del-05-10-2026/": {
+   "n": 16,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/10/C.U.-n.-16-C5-2026-27.pdf",
+   "rows": []
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-15-c5-del-01-10-2026/": {
+   "n": 15,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/10/C.U.-n.-15-C5-2026-27.pdf",
+   "rows": []
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-14-c5-del-28-09-2026/": {
+   "n": 14,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/09/C.U.-n.-14-C5-2026-27.pdf",
+   "rows": []
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-13-c5-del-25-09-2026/": {
+   "n": 13,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/09/C.U.-n.-13-C5-2026-27.pdf",
+   "rows": []
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-12-c5-del-24-09-2026/": {
+   "n": 12,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/09/C.U.-n.-12-C5-2026-27.pdf",
+   "rows": []
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-11-c5-del-17-09-2026/": {
+   "n": 11,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/09/C.U.-n.-11-C5-2026-27.pdf",
+   "rows": []
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-10-c5-del-10-09-2026/": {
+   "n": 10,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/09/C.U.-n.-10-C5-2026-27.pdf",
+   "rows": []
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-9-c5-del-03-09-2026/": {
+   "n": 9,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/09/C.U.-n.-9-C5-2026-27.pdf",
+   "rows": []
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-8-c5-del-31-08-2026/": {
+   "n": 8,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/08/C.U.-n.-8-C5-2026-27.pdf",
+   "rows": []
+  }
+ }
+}

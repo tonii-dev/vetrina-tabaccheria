@@ -1,0 +1,44 @@
+name: Aggiorna calcio a 5 (LND Campania)
+
+# Legge i comunicati ufficiali e aggiorna data/calcio-girone-f.json.
+# La vetrina legge il file direttamente dal repository: non serve ripubblicare il sito.
+on:
+  schedule:
+    - cron: '30 17 * * *'   # ogni giorno alle 18:30 (19:30 con l'ora legale)
+  push:                     # e subito, quando cambiano lo script o le sue impostazioni
+    branches: [main]
+    paths:
+      - 'scripts/calcio/**'
+      - '.github/workflows/calcio.yml'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'Rileggi tutti i comunicati della stagione'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: calcio
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
+      - run: node scripts/calcio/lnd.mjs ${{ inputs.full && '--full' || '' }}
+      - name: Salva se ci sono novità
+        run: |
+          git add data/
+          if git diff --cached --quiet; then echo "Nessuna novità"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Calcio a 5: risultati aggiornati dai comunicati LND"
+          git push

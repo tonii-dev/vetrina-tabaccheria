@@ -8,13 +8,20 @@ const KEY = 'vetrina-lotto-v1'
 export const DEFAULT_CONFIG = {
   shopName: 'Tabaccheria',
   subtitle: 'Estrazioni e statistiche',
+  // Lotto and Polisportiva take turns (the club screens show up only when they have something to say)
   scenes: [
     { id: 'jackpot', on: true, dur: 18 },
+    { id: 'partita', on: true, dur: 16 },
     { id: 'lotto', on: true, dur: 24 },
+    { id: 'classifica', on: true, dur: 18 },
     { id: 'ritardatari', on: true, dur: 18 },
+    { id: 'risultato', on: true, dur: 14 },
     { id: 'frequenti', on: true, dur: 16 },
+    { id: 'forma', on: true, dur: 16 },
     { id: 'ruota', on: true, dur: 16 },
+    { id: 'giornata', on: true, dur: 18 },
     { id: 'superstats', on: true, dur: 18 },
+    { id: 'calendario', on: true, dur: 14 },
     { id: 'smorfia', on: true, dur: 14 },
   ],
   lottoWindow: 100,
@@ -28,6 +35,8 @@ export const DEFAULT_CONFIG = {
   ],
   showSmorfia: true,
   custom: {}, // id -> custom screen content (see custom/model.js)
+  // the Polisportiva screens (see club/club.js): automatic LND data + what is typed in its tab
+  club: { feed: { on: true, url: '', time: '', place: '', fix: {} }, kicker: 'Forza Parmenidea!', results: [] },
   quality: 'alta', // alta | media | bassa
   autoUpdate: { on: true, everyMin: 20, lottoUrl: DEFAULT_URLS.lotto, seUrl: DEFAULT_URLS.se },
 }
@@ -40,9 +49,19 @@ function load() {
     if (!raw) return DEFAULT_STATE
     const s = JSON.parse(raw)
     const config = { ...DEFAULT_CONFIG, ...s.config, autoUpdate: { ...DEFAULT_CONFIG.autoUpdate, ...(s.config?.autoUpdate || {}) } }
-    // keep any scene added in a newer version
-    const ids = config.scenes.map((x) => x.id)
-    for (const sc of DEFAULT_CONFIG.scenes) if (!ids.includes(sc.id)) config.scenes.push(sc)
+    // keep any scene added in a newer version, next to the one it follows in the default order
+    DEFAULT_CONFIG.scenes.forEach((sc, i) => {
+      if (config.scenes.some((x) => x.id === sc.id)) return
+      const prev = DEFAULT_CONFIG.scenes.slice(0, i).reverse().find((p) => config.scenes.some((x) => x.id === p.id))
+      const at = prev ? config.scenes.findIndex((x) => x.id === prev.id) + 1 : 0
+      config.scenes.splice(at, 0, { ...sc })
+    })
+    // the first time: take the automatic data settings of a "Calcio a 5" screen that already uses them
+    if (!s.config?.club) {
+      const old = Object.values(s.config?.custom || {}).find((c) => c?.template === 'calcio' && c.feed?.on)
+      if (old) config.club = { ...DEFAULT_CONFIG.club, feed: { ...DEFAULT_CONFIG.club.feed, ...old.feed }, kicker: old.kicker || DEFAULT_CONFIG.club.kicker }
+    }
+    config.club = { ...DEFAULT_CONFIG.club, ...config.club, feed: { ...DEFAULT_CONFIG.club.feed, ...(config.club?.feed || {}) } }
     config.custom = config.custom || {}
     // drop list entries whose custom screen no longer exists
     config.scenes = config.scenes.filter((x) => !x.custom || config.custom[x.id])

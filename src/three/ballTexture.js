@@ -45,6 +45,49 @@ export function ballTexture(n, kind = 'lotto') {
   return tex
 }
 
+let football = null
+/** Equirectangular texture of a classic black-and-white football (Polisportiva screens). */
+export function footballTexture() {
+  if (football) return football
+  const W = 1024, H = 512
+  const cv = document.createElement('canvas')
+  cv.width = W; cv.height = H
+  const g = cv.getContext('2d')
+  g.fillStyle = '#f4f1ea'
+  g.fillRect(0, 0, W, H)
+  // pentagons of a truncated icosahedron: 2 poles, 5 at +26.6 deg, 5 at -26.6 deg (offset by 36 deg)
+  const spots = [[0, 90], [0, -90]]
+  for (let i = 0; i < 5; i++) { spots.push([i * 72, 26.565]); spots.push([i * 72 + 36, -26.565]) }
+  g.fillStyle = '#16131a'
+  g.strokeStyle = '#2a2630'; g.lineWidth = 3
+  for (const [lon, lat] of spots) {
+    for (const shift of [-360, 0, 360]) {
+      const cx = ((lon + shift + 180) / 360) * W, cy = ((90 - lat) / 180) * H
+      const stretch = 1 / Math.max(0.18, Math.cos((lat * Math.PI) / 180))
+      g.beginPath()
+      for (let k = 0; k < 5; k++) {
+        const a = (k / 5) * Math.PI * 2 - Math.PI / 2
+        const x = cx + Math.cos(a) * 46 * stretch, y = cy + Math.sin(a) * 46
+        k ? g.lineTo(x, y) : g.moveTo(x, y)
+      }
+      g.closePath(); g.fill()
+    }
+  }
+  // seams between the panels
+  g.strokeStyle = 'rgba(40,36,48,.35)'; g.lineWidth = 2
+  for (const [lon, lat] of spots) {
+    const cx = ((lon + 180) / 360) * W, cy = ((90 - lat) / 180) * H
+    for (let k = 0; k < 5; k++) {
+      const a = (k / 5) * Math.PI * 2 - Math.PI / 2
+      g.beginPath(); g.moveTo(cx + Math.cos(a) * 46, cy + Math.sin(a) * 46); g.lineTo(cx + Math.cos(a) * 110, cy + Math.sin(a) * 100); g.stroke()
+    }
+  }
+  football = new THREE.CanvasTexture(cv)
+  football.colorSpace = THREE.SRGBColorSpace
+  football.anisotropy = 8
+  return football
+}
+
 export function makeBallMaterial(n, kind) {
   return new THREE.MeshPhysicalMaterial({
     map: ballTexture(n, kind),

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Ball, CountUp, DelayBar, SceneTitle, fade } from '../components.jsx'
 import BallRow from '../three/BallRow.jsx'
+import { CLUB_SCENES } from './club.jsx'
 import { WHEELS, WHEEL_NAMES, SMORFIA } from '../lib/constants.js'
 import { fmtLong, fmtLongY, euro, isoLocal, cap } from '../lib/dates.js'
 import { topRitardatari, topFrequenti, heat, diecieLotto, numeroDelGiorno } from '../lib/stats.js'
@@ -414,6 +415,7 @@ export function SmorfiaScene({ ctx }) {
 }
 
 export const SCENE_COMPONENTS = {
+  ...CLUB_SCENES,
   jackpot: { C: JackpotScene, mood: 'gold' },
   lotto: { C: LottoScene, mood: 'lotto' },
   ritardatari: { C: RitardatariScene, mood: 'lotto' },

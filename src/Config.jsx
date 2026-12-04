@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   useStore, useDraws, setConfig, addLottoDraws, addSEDraws, removeLotto, removeSE,
@@ -10,12 +10,14 @@ import { updateNow } from './lib/updater.js'
 import { SEED } from './lib/data.js'
 import { Ball } from './components.jsx'
 import Editor from './custom/Editor.jsx'
+import ClubTab from './club/ClubTab.jsx'
 import { TEMPLATES, status, STATUS_LABEL } from './custom/model.js'
 import { Card, Field, input, btn, btnDark, btnLight, Toggle } from './ui.jsx'
 
 const TABS = [
   { id: 'vetrina', label: 'Vetrina' },
   { id: 'schermate', label: 'Le tue schermate' },
+  { id: 'club', label: 'Polisportiva' },
   { id: 'estrazioni', label: 'Nuova estrazione' },
   { id: 'jackpot', label: 'Jackpot e calendario' },
   { id: 'aggiornamento', label: 'Aggiornamento automatico' },
@@ -64,6 +66,7 @@ export default function Config() {
           <motion.div key={tab} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }}>
             {tab === 'vetrina' && <VetrinaTab config={config} editCustom={editCustom} />}
             {tab === 'schermate' && <Editor config={config} selected={selected} setSelected={setSelected} />}
+            {tab === 'club' && <ClubTab config={config} />}
             {tab === 'estrazioni' && <EstrazioniTab lotto={lotto} se={se} />}
             {tab === 'jackpot' && <JackpotTab config={config} next={next} />}
             {tab === 'aggiornamento' && <UpdateTab config={config} />}
@@ -466,31 +469,74 @@ function BackupTab() {
 }
 
 /* ---------- Guida + second screen ---------- */
-async function openOnSecondScreen() {
-  const url = `${location.href.split('#')[0]}#vetrina`
-  let feat = 'popup,width=1280,height=720'
+const VETRINA_WINDOW = 'vetrina-lotto'
+// without the query string: "?avvio" belongs to this page only
+const vetrinaUrl = () => `${location.origin}${location.pathname}#vetrina`
+
+async function windowManagementGranted() {
+  try { return (await navigator.permissions.query({ name: 'window-management' })).state === 'granted' } catch { return false }
+}
+
+// another screen than this one, or null (single screen, unsupported browser, permission refused)
+async function otherScreen() {
+  if (!('getScreenDetails' in window)) return null
   try {
-    if ('getScreenDetails' in window) {
-      const det = await window.getScreenDetails()
-      const other = det.screens.find((s) => s !== det.currentScreen) || det.screens.find((s) => !s.isPrimary)
-      if (other) feat = `popup,left=${other.availLeft},top=${other.availTop},width=${other.availWidth},height=${other.availHeight}`
-    }
-  } catch { /* permission refused: open a normal window */ }
-  window.open(url, 'vetrina-lotto', feat)
+    const det = await window.getScreenDetails()
+    return det.screens.find((s) => s !== det.currentScreen) || det.screens.find((s) => !s.isPrimary) || null
+  } catch { return null }
+}
+
+const placement = (s) => `popup,left=${s.availLeft},top=${s.availTop},width=${s.availWidth},height=${s.availHeight}`
+
+const NOTICE = {
+  blocked: 'Il browser ha bloccato la finestra: premi il pulsante',
+  noscreen: 'Secondo monitor non trovato: collegalo e premi il pulsante',
+  nopermission: 'Avvio automatico non attivo su questo browser: premi il pulsante',
+}
+
+// Opens the display window on the second screen: 'ok' or one of the NOTICE keys.
+// auto (at power on, no click): never opens it on the main screen, where it would cover this page.
+async function openOnSecondScreen({ auto = false } = {}) {
+  if (await windowManagementGranted()) {
+    // permission already there: no prompt, so the window can open straight on the right screen
+    const s = await otherScreen()
+    if (!s && auto) return 'noscreen'
+    return window.open(vetrinaUrl(), VETRINA_WINDOW, s ? placement(s) : 'popup,width=1280,height=720') ? 'ok' : 'blocked'
+  }
+  if (auto) return 'nopermission' // without a click the screens cannot be asked for
+  // first time: open now, while the click still counts, then ask for the screens and move the window
+  const win = window.open(vetrinaUrl(), VETRINA_WINDOW, 'popup,width=1280,height=720')
+  if (!win) return 'blocked'
+  const s = await otherScreen()
+  if (s) { try { win.moveTo(s.availLeft, s.availTop); win.resizeTo(s.availWidth, s.availHeight) } catch { /* not allowed */ } }
+  return 'ok'
 }
 
 function ProjectButton() {
-  return <button onClick={openOnSecondScreen} className="rounded-full bg-white text-[#17131c] px-5 py-3 font-semibold text-[15px]">Proietta sul secondo schermo</button>
+  const [notice, setNotice] = useState(null)
+  const open = async (opts) => { const r = await openOnSecondScreen(opts); setNotice(r === 'ok' ? null : NOTICE[r]) }
+  // started as ".../?avvio#config" at power on: open the display by itself
+  useEffect(() => {
+    if (!new URLSearchParams(location.search).has('avvio')) return
+    history.replaceState(null, '', `${location.pathname}${location.hash}`) // a reload must not open it again
+    open({ auto: true })
+  }, [])
+  return (
+    <div className="flex items-center gap-3">
+      {notice && <span className="text-[13px] text-[#ffc93c] max-w-[240px] leading-tight">{notice}</span>}
+      <button onClick={() => open()} className="rounded-full bg-white text-[#17131c] px-5 py-3 font-semibold text-[15px]">Proietta sul secondo schermo</button>
+    </div>
+  )
 }
 
 function GuidaTab() {
   const steps = [
     ['Estendi lo schermo', 'Con l\'HDMI wireless collegato, premi Windows + P e scegli «Estendi». Sul Mac: Impostazioni di Sistema › Monitor › usa come monitor separato.'],
     ['Apri la vetrina', 'Premi «Proietta sul secondo schermo» qui in alto. Chrome ed Edge chiedono il permesso di gestire le finestre: consentilo e la vetrina si apre già sul secondo monitor. Altrimenti trascina la finestra sul monitor.'],
-    ['Schermo intero', 'Fai clic sulla vetrina e premi F (o F11). Il puntatore sparisce da solo dopo qualche secondo.'],
+    ['Schermo intero', 'Se sul PC è stato aperto il file abilita-vetrina.reg, la vetrina va a schermo intero da sola. Altrimenti fai clic sulla vetrina e premi F (o F11). Il puntatore sparisce da solo dopo qualche secondo.'],
     ['Lavora sul tuo monitor', 'Tieni questa pagina aperta sul monitor principale: ogni modifica (nuova estrazione, jackpot, messaggi) compare subito sulla vetrina, senza ricaricare.'],
     ['Comandi sulla vetrina', 'Frecce ← → per cambiare schermata, Spazio per mettere in pausa, C per tornare qui.'],
-    ['All\'accensione', 'Aggiungi questa pagina ai preferiti, oppure mettila tra le pagine di avvio di Chrome. Le impostazioni restano salvate nel browser.'],
+    ['All\'accensione', 'Metti avvio-vetrina.cmd nella cartella Esecuzione automatica (Windows + R, scrivi shell:startup): apre questa pagina e proietta la vetrina da sola. Le impostazioni restano salvate nel browser.'],
   ]
   return (
     <Card title="Come proiettarla sul secondo monitor">

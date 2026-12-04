@@ -6,6 +6,8 @@ import { useStore, useDraws, onCommand } from './lib/store.js'
 import CustomScene from './custom/CustomScene.jsx'
 import { THEMES, buildPlaylist, onAir } from './custom/model.js'
 import { nextMatch } from './custom/helpers.js'
+import { applyFeed, feedUrl, useFeeds } from './custom/feed.js'
+import { useClub, CLUB_RULES, isMatchDay } from './club/club.js'
 import { lottoStats, seStats, topRitardatari, diecieLotto } from './lib/stats.js'
 import { nextDraw, fmtLong, euro, isoLocal, cap } from './lib/dates.js'
 import { SCENES, WHEEL_NAMES } from './lib/constants.js'
@@ -39,11 +41,21 @@ export default function Display({ preview = false }) {
   const next = nextDraw(now, config.nextDrawOverride)
 
   const minute = `${now.getHours()}:${now.getMinutes()}`
-  const active = useMemo(
-    () => buildPlaylist(config.scenes, config.custom || {}, (id) => !!SCENE_COMPONENTS[id], now),
+  const club = useClub(config.club, now)
+  const active = useMemo(() => {
+    // the Polisportiva screens are on air only when they have something to say (club/club.js)
+    const available = (id) => {
+      const S = SCENE_COMPONENTS[id]
+      if (!S) return false
+      return S.club ? !!club && CLUB_RULES[id](club, now) : true
+    }
+    const list = buildPlaylist(config.scenes, config.custom || {}, available, now)
+    // match day: "Prossima partita" twice per round, half a round apart
+    const i = list.findIndex((s) => s.id === 'partita')
+    if (i >= 0 && list.length > 3 && isMatchDay(club, now)) list.splice((i + Math.ceil(list.length / 2)) % list.length + 1, 0, list[i])
+    return list
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [config.scenes, config.custom, minute],
-  )
+  }, [config.scenes, config.custom, minute, club])
   const [forced, setForced] = useState(null) // custom screen shown on request from the configuration
   const [idx, setIdx] = useState(0)
   const [round, setRound] = useState(0)
@@ -95,6 +107,23 @@ export default function Display({ preview = false }) {
   // background updates (only in the real display window)
   useEffect(() => (preview ? undefined : startAutoUpdate()), [preview])
 
+  // Opened by "Proietta sul secondo schermo": go fullscreen by itself, but only on a screen other than
+  // the main one, so it never covers the configuration. Works only where the browser allows it without
+  // a click (AutomaticFullscreenAllowedForUrls policy); elsewhere it is refused quietly.
+  useEffect(() => {
+    if (preview || window.name !== 'vetrina-lotto' || !('getScreenDetails' in window)) return
+    const t = setTimeout(async () => {
+      try {
+        // only if already allowed: never show a permission request on the display
+        if ((await navigator.permissions.query({ name: 'window-management' })).state !== 'granted') return
+        const det = await window.getScreenDetails()
+        if (det.currentScreen?.isPrimary !== false || document.fullscreenElement) return
+        await document.documentElement.requestFullscreen()
+      } catch { /* no permission or refused */ }
+    }, 800)
+    return () => clearTimeout(t)
+  }, [preview])
+
   // keyboard + idle cursor + keep screen awake
   useEffect(() => {
     if (preview) return
@@ -120,7 +149,8 @@ export default function Display({ preview = false }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [preview])
 
-  const ctx = { lotto, se, lottoS, seS, config, next, round, quality: config.quality }
+  const feedVersion = useFeeds(Object.values(config.custom || {}).map(feedUrl))
+  const ctx = { lotto, se, lottoS, seS, config, next, round, quality: config.quality, club }
   const customData = cur?.custom ? config.custom?.[cur.id] : null
   const S = cur ? (customData ? { C: null, mood: 'custom' } : SCENE_COMPONENTS[cur.id]) : null
   const mood = S?.mood || 'lotto'
@@ -139,14 +169,22 @@ export default function Display({ preview = false }) {
     ]
     // upcoming matches of the club screens that are on air
     for (const s of config.scenes) {
-      const c = s.custom && s.on && config.custom?.[s.id]
+      const c = s.custom && s.on && applyFeed(config.custom?.[s.id])
       if (!c || c.template !== 'calcio' || !onAir(c)) continue
       const m = nextMatch(c.matches)
       if (m) items.push(`${c.team || 'Calcio a 5'}: ${fmtLong(m.date)}${m.time ? ` ore ${m.time}` : ''}, ${m.home !== false ? `${c.team} – ${m.opponent}` : `${m.opponent} – ${c.team}`}${m.place ? ` · ${m.place}` : ''}`)
     }
+    // the Polisportiva
+    if (club) {
+      const name = club.team.replace(/\s+(19|20)\d\d$/, '')
+      const n = club.next
+      if (n) items.push(`${name}: ${fmtLong(n.date)}${n.time ? ` ore ${n.time}` : ''}, ${n.home ? `${name} – ${n.opponent}` : `${n.opponent} – ${name}`}${n.place ? ` · ${n.place}` : ''}`)
+      if (club.last) items.push(`Ultimo risultato: ${club.last.home} ${club.last.hg}-${club.last.ag} ${club.last.away}`)
+      if (club.pos) items.push(`${name} ${club.pos}ª in classifica con ${club.row.pt} punti`)
+    }
     if (next && config.jackpot && config.jackpotFor >= isoLocal(next)) items.splice(1, 0, `Jackpot SuperEnalotto per ${fmtLong(next)}: ${euro(config.jackpot)} €`)
     return items
-  }, [config.ticker, config.jackpot, config.jackpotFor, config.scenes, config.custom, lottoS, lotto, se, next])
+  }, [config.ticker, config.jackpot, config.jackpotFor, config.scenes, config.custom, lottoS, lotto, se, next, feedVersion, club])
 
   return (
     <div className={`fixed inset-0 overflow-hidden bg-ink ${idle && !preview ? 'hide-cursor' : ''}`}>
@@ -199,6 +237,7 @@ function MoodGlow({ mood, theme }) {
     lotto: 'radial-gradient(1200px 800px at 85% 10%, #5a0f12 0%, transparent 60%), radial-gradient(1000px 700px at 0% 100%, #3a1a05 0%, transparent 60%)',
     se: 'radial-gradient(1200px 800px at 85% 10%, #053a28 0%, transparent 60%), radial-gradient(1000px 700px at 0% 100%, #2b2306 0%, transparent 60%)',
     gold: 'radial-gradient(1200px 800px at 80% 0%, #4a3205 0%, transparent 60%), radial-gradient(1000px 700px at 0% 100%, #4a0e14 0%, transparent 60%)',
+    calcio: 'radial-gradient(1200px 800px at 85% 5%, #0b3d24 0%, transparent 60%), radial-gradient(1000px 700px at 0% 100%, #3d2e08 0%, transparent 60%)',
   }
   return (
     <AnimatePresence>

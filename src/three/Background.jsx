@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
-import { makeBallMaterial, ballTexture, getEnv } from './ballTexture.js'
+import { makeBallMaterial, ballTexture, footballTexture, getEnv } from './ballTexture.js'
 
 const MOODS = {
   lotto: { kinds: ['lotto', 'lotto', 'ivory', 'lotto', 'oro'], a: '#ff4a3d', b: '#ffb347' },
   se:    { kinds: ['se', 'se', 'ivory', 'jolly', 'ss'], a: '#18d48f', b: '#ffd34d' },
   gold:  { kinds: ['oro', 'ss', 'lotto', 'ivory', 'se'], a: '#ffc93c', b: '#ff6a3d' },
+  // Polisportiva: footballs among black and gold orbs (the colours of the club)
+  calcio: { a: '#e6c36a', b: '#3fd08a' },
 }
 
 /** Floating glossy lottery balls behind every scene. `pulse` changes => the balls rush toward the viewer. */
@@ -69,6 +71,16 @@ export default function Background({ mood = 'lotto', pulse = 0, quality = 'alta'
           // promotions: plain glossy orbs in the theme colours, no lottery numbers
           colA.set(orbColors[0]); colB.set(orbColors[1])
           balls.forEach((b, i) => { b.material.map = null; b.material.color.set(orbColors[i % 2]).multiplyScalar(i % 3 === 0 ? 0.75 : 0.5); b.material.needsUpdate = true })
+          return
+        }
+        if (m === 'calcio') {
+          colA.set(MOODS.calcio.a); colB.set(MOODS.calcio.b)
+          balls.forEach((b, i) => {
+            const k = i % 4
+            b.material.map = k < 2 ? footballTexture() : null
+            b.material.color.set(k < 2 ? '#ffffff' : k === 2 ? '#c99a2e' : '#1a1720')
+            b.material.needsUpdate = true
+          })
           return
         }
         const md = MOODS[m] || MOODS.lotto

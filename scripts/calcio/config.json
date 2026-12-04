@@ -1,0 +1,9 @@
+{
+  "team": "PARMENIDEA ASCEA 2026",
+  "championship": "Serie D Calcio a 5 · Girone F",
+  "girone": "F",
+  "listPage": "https://campania.lnd.it/comunicati-ufficiali-di-calcio-a-5-2026-2027/",
+  "calendar": "https://campania.lnd.it/wp-content/uploads/2026/10/giorne-F.pdf",
+  "output": "data/calcio-girone-f.json",
+  "penalties": {}
+}

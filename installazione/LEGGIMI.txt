@@ -1,0 +1,23 @@
+AVVIO AUTOMATICO DELLA VETRINA - da fare sul PC della tabaccheria
+
+1. Doppio clic su abilita-vetrina.reg, poi Sì (servono i permessi di amministratore).
+2. Chiudi del tutto il browser e riaprilo. Vai su chrome://policy (o edge://policy):
+   PopupsAllowedForUrls, WindowManagementAllowedForUrls e AutomaticFullscreenAllowedForUrls
+   devono esserci con stato OK. La scritta "gestito dalla tua organizzazione" è normale.
+3. Windows + R, scrivi shell:startup, Invio. Togli il vecchio collegamento alla vetrina
+   e copia lì avvio-vetrina.cmd.
+4. Impostazioni del browser > All'avvio: scegli "Apri la pagina Nuova scheda"
+   (non "Riprendi da dove avevi interrotto"), altrimenti si aprono finestre doppie.
+5. Riavvia il PC. Dopo circa 20 secondi: configurazione sul monitor principale,
+   vetrina a schermo intero sul secondo.
+
+PER TORNARE COME PRIMA
+- Doppio clic su rimuovi-vetrina.reg.
+- In shell:startup togli avvio-vetrina.cmd e rimetti il vecchio avvio:
+  start "" "https://tonii-dev.github.io/vetrina-tabaccheria/"
+
+Se all'avvio il secondo monitor non è ancora collegato, la vetrina NON si apre
+(non copre mai la configurazione): in alto compare "Secondo monitor non trovato".
+Collegalo e premi "Proietta sul secondo schermo". Se succede spesso, alza il 20
+in avvio-vetrina.cmd.
+Se compare "Avvio automatico non attivo su questo browser", il punto 2 non è a posto.

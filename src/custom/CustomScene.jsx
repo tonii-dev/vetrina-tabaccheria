@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useImage } from '../lib/images.js'
 import { fmtLong } from '../lib/dates.js'
@@ -129,8 +130,12 @@ function Listino({ c, th, img }) {
   )
 }
 
+/** A poster has a description beside it as soon as one of these is filled in */
+export const posterHasText = (c) => !!(c.title || c.text || c.when || c.where)
+
 function Poster({ c, th, img }) {
   if (!img) return <Annuncio c={{ ...c, title: c.title || 'Carica la tua locandina' }} th={th} />
+  if (posterHasText(c)) return <PosterSide c={c} th={th} img={img} />
   return (
     <motion.div className="relative h-full rounded-[32px] overflow-hidden" initial={{ opacity: 0, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1.2, ease }}>
       <img src={img} alt="" className="absolute inset-0 w-full h-full object-cover blur-[40px] scale-110 opacity-60" />
@@ -143,6 +148,68 @@ function Poster({ c, th, img }) {
         </motion.div>
       )}
     </motion.div>
+  )
+}
+
+/**
+ * Poster on the left at its own proportions (a 9:16 flyer stays narrow), the event described on the right:
+ * label, title, accent rule, text, and when / where.
+ */
+function PosterSide({ c, th, img }) {
+  const box = useRef(null)
+  const [area, setArea] = useState({ w: 1776, h: 820 })
+  const [ratio, setRatio] = useState(9 / 16)
+  useLayoutEffect(() => {
+    const el = box.current
+    const measure = () => setArea({ w: el.clientWidth, h: el.clientHeight })
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  // as tall as the stage, never wider than 58% of it (landscape images)
+  let h = area.h, w = h * ratio
+  if (w > area.w * 0.58) { w = area.w * 0.58; h = w / ratio }
+  const text = c.text || ''
+  const textSize = text.length <= 110 ? 40 : text.length <= 240 ? 34 : text.length <= 420 ? 29 : 25
+  const facts = [['Quando', c.when], ['Dove', c.where]].filter(([, v]) => v)
+
+  return (
+    <div ref={box} className="h-full flex items-center gap-[72px]">
+      <motion.div className="relative shrink-0" style={{ width: w, height: h }}
+        initial={{ opacity: 0, x: -60, rotate: -2 }} animate={{ opacity: 1, x: 0, rotate: 0 }} transition={{ duration: 1.1, ease }}>
+        <div className="absolute inset-[6%] rounded-[40px] blur-[70px] opacity-55" style={{ background: th.accent }} />
+        <img src={img} alt="" draggable={false} onLoad={(e) => e.currentTarget.naturalWidth && setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)}
+          className={`relative w-full h-full rounded-[28px] ${c.imageFit === 'cover' ? 'object-cover' : 'object-contain'}`}
+          style={{ boxShadow: `0 40px 80px -20px rgba(0,0,0,.75), 0 0 0 2px ${th.accent}44` }} />
+      </motion.div>
+
+      <div className="flex-1 min-w-0 flex flex-col gap-7 pr-4">
+        <Kicker text={c.kicker} th={th} delay={0.35} />
+        {c.title && (
+          <motion.h1 {...up(0.45)} className="font-cond font-black leading-[0.95] tracking-tight [text-wrap:balance]" style={{ fontSize: titleSize(c.title, 112) }}>
+            {c.title}
+          </motion.h1>
+        )}
+        <motion.div initial={{ width: 0 }} animate={{ width: 220 }} transition={{ duration: 1, ease, delay: 0.7 }}
+          className="h-[6px] rounded-full shrink-0" style={{ background: th.accent, boxShadow: `0 0 24px ${th.accent}` }} />
+        {text && (
+          <motion.p {...up(0.85, 20)} className="leading-snug text-white/85 max-w-[44ch] whitespace-pre-line [text-wrap:pretty]" style={{ fontSize: textSize }}>
+            {text}
+          </motion.p>
+        )}
+        {facts.length > 0 && (
+          <motion.div {...up(1.05, 16)} className="flex flex-col gap-3 mt-1">
+            {facts.map(([k, v]) => (
+              <div key={k} className="flex items-baseline gap-5 text-[34px]">
+                <span className="w-[130px] shrink-0 text-[22px] font-semibold uppercase tracking-[0.14em]" style={{ color: th.accent }}>{k}</span>
+                <span className="font-semibold">{v}</span>
+              </div>
+            ))}
+          </motion.div>
+        )}
+      </div>
+    </div>
   )
 }
 

@@ -1,10 +1,14 @@
 import { useRef, useState } from 'react'
 import { Field, input, btn, btnDark, btnLight, Toggle } from '../ui.jsx'
 import { putImage, deleteImage, compressImage, useImage } from '../lib/images.js'
-import { fmtLong } from '../lib/dates.js'
+import { fmtLong, parseIso, isoLocal } from '../lib/dates.js'
 import { parseStandings, parseResults, sortedStandings, nextMatch, toEmbed, domainOf, normalizeUrl } from './helpers.js'
+import { applyFeed, feedUrl, getFeed, refreshFeed, useFeeds, DEFAULT_FEED_URL } from './feed.js'
 
 const small = 'w-full rounded-lg border border-black/15 bg-[#fbf9f5] px-2.5 py-2 text-[15px] outline-none focus:border-[#e0302a] focus:ring-2 focus:ring-[#e0302a]/15'
+const dayBtn = 'rounded-full bg-white border border-black/15 px-4 min-h-[40px] text-[14px] font-semibold hover:border-black/40 inline-flex items-center'
+/** 'YYYY-MM-DD' moved by n days */
+const shiftDay = (iso, n) => { const d = parseIso(iso); d.setDate(d.getDate() + n); return isoLocal(d) }
 const Section = ({ title, hint, children, right }) => (
   <div className="grid gap-3 pt-5 border-t border-black/8">
     <div className="flex items-end justify-between gap-3 flex-wrap">
@@ -38,7 +42,9 @@ function PasteBox({ label, placeholder, onParse, parse }) {
 /* ================= CALCIO A 5 ================= */
 export function CalcioFields({ c, up }) {
   const show = c.show || { next: true, table: true, results: true }
-  const next = nextMatch(c.matches)
+  useFeeds([feedUrl(c)])
+  const auto = !!feedUrl(c)
+  const next = nextMatch(applyFeed(c).matches)
   const matches = c.matches || []
   const results = c.results || []
   const standings = c.standings || []
@@ -65,7 +71,9 @@ export function CalcioFields({ c, up }) {
         <Toggle on={show.results} onChange={(v) => up({ show: { ...show, results: v } })} label="Risultati" />
       </div>
 
-      <Section title="Partite in programma" hint={next ? `Sulla vetrina: ${fmtLong(next.date)} contro ${next.opponent}` : 'Metti data e avversario: la vetrina mostra sempre la prima partita non ancora giocata.'}
+      <FeedSection c={c} up={up} />
+
+      <Section title={auto ? 'Partite in più' : 'Partite in programma'} hint={auto ? `Solo partite fuori dal calendario LND (amichevoli, coppa). ${next ? `Sulla vetrina ora: ${fmtLong(next.date)} contro ${next.opponent}` : ''}` : next ? `Sulla vetrina: ${fmtLong(next.date)} contro ${next.opponent}` : 'Metti data e avversario: la vetrina mostra sempre la prima partita non ancora giocata.'}
         right={<button className={`${btnLight} py-2 text-[14px]`} onClick={() => up({ matches: [...matches, { date: '', time: '21:00', opponent: '', home: true, place: '' }] })}>+ Partita</button>}>
         {matches.length === 0 && <div className="text-[14px] text-black/50">Nessuna partita</div>}
         {matches.map((m, i) => (
@@ -85,7 +93,7 @@ export function CalcioFields({ c, up }) {
         ))}
       </Section>
 
-      <Section title="Risultati" hint="Gli ultimi in fondo all'elenco. V, N, P si calcolano da soli."
+      <Section title="Risultati" hint={auto ? 'Quelli del campionato arrivano dai comunicati. Qui metti un risultato non ancora pubblicato: sparisce da solo quando esce il comunicato.' : "Gli ultimi in fondo all'elenco. V, N, P si calcolano da soli."}
         right={<div className="flex gap-2 flex-wrap">
           <PasteBox label="Incolla risultati" placeholder={'Polisportiva 5 - 3 Real Bar\nSporting 1 - 4 Polisportiva'} parse={parseResults} onParse={(rows) => up({ results: [...results, ...rows] })} />
           <button className={`${btnLight} py-2 text-[14px]`} onClick={() => up({ results: [...results, { date: '', home: c.team, hg: '', ag: '', away: '' }] })}>+ Risultato</button>
@@ -101,7 +109,7 @@ export function CalcioFields({ c, up }) {
         ))}
       </Section>
 
-      <Section title="Classifica" hint="Si ordina da sola per punti. Colonne: punti, giocate, vinte, nulle, perse, gol fatti e subiti."
+      {!auto && <Section title="Classifica" hint="Si ordina da sola per punti. Colonne: punti, giocate, vinte, nulle, perse, gol fatti e subiti."
         right={<div className="flex gap-2 flex-wrap">
           <PasteBox label="Incolla classifica" placeholder={'1 Polisportiva 24 10 8 0 2 45 20\n2 Real Bar 21 10 7 0 3 40 25'} parse={parseStandings} onParse={(rows) => up({ standings: rows })} />
           <button className={`${btnLight} py-2 text-[14px]`} onClick={() => up({ standings: [...standings, { team: '', pt: 0, g: '', v: '', n: '', p: '', gf: '', gs: '' }] })}>+ Squadra</button>
@@ -126,12 +134,114 @@ export function CalcioFields({ c, up }) {
           </div>
         )}
         {standings.length > 1 && <div className="text-[13px] text-black/55">In testa: {sortedStandings(standings)[0]?.team}</div>}
-      </Section>
+      </Section>}
     </div>
   )
 }
 
-function ScoreIt({ m, team, onSave }) {
+/* automatic calendar, results and standings from the comunicati of the LND (feed.js) */
+export function FeedSection({ c, up }) {
+  const feed = c.feed || { on: false, url: '', time: '', place: '', fix: {} }
+  const setFeed = (p) => up({ feed: { ...feed, ...p } })
+  const url = feed.url || DEFAULT_FEED_URL
+  const f = feed.on ? getFeed(url) : null
+  const data = f?.data
+  // from a week ago: a match already played stays here until its comunicato comes out
+  const since = new Date(Date.now() - 7 * 86400000).toISOString().slice(0, 10)
+  const upcoming = feed.on ? applyFeed(c).matches.filter((m) => m.key && m.date >= since).slice(0, 6) : []
+  const nextKey = nextMatch(upcoming)?.key
+  const setFix = (k, p) => {
+    const cur = { ...(feed.fix?.[k] || {}), ...p }
+    Object.keys(cur).forEach((x) => cur[x] === '' && delete cur[x])
+    const fix = { ...(feed.fix || {}) }
+    if (Object.keys(cur).length) fix[k] = cur; else delete fix[k]
+    setFeed({ fix })
+  }
+  const when = (t) => new Date(t).toLocaleString('it-IT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
+
+  return (
+    <Section title="Aggiornamento automatico" hint="Calendario, risultati e classifica dai comunicati ufficiali della LND Campania, controllati ogni giorno.">
+      <Toggle on={feed.on} onChange={(v) => setFeed({ on: v })} label="Prendi i dati in automatico" />
+      {feed.on && (
+        <>
+          <div className={`rounded-2xl px-4 py-3 text-[14px] ${f?.error && !data ? 'bg-[#ffe3e0]' : 'bg-black/[.03]'}`}>
+            {data ? (
+              <div className="grid gap-0.5">
+                <div><span className="font-semibold">{data.team}</span> · {data.championship}</div>
+                <div className="text-black/60">
+                  {data.fixtures.filter((x) => x.hg != null).length} partite giocate nel girone
+                  {data.source?.lastComunicato ? ` · ultimo comunicato n. ${data.source.lastComunicato.n}/C5` : ''}
+                  {data.updatedAt ? ` · dati del ${when(data.updatedAt)}` : ''}
+                </div>
+              </div>
+            ) : <div>{f?.loading ? 'Scarico i dati…' : 'Dati non ancora scaricati.'}</div>}
+            {f?.error && <div className="text-[#c92620] mt-1">Ultimo tentativo non riuscito ({f.error}){data ? ': la vetrina usa i dati già scaricati.' : '.'}</div>}
+            <button className={`${btnLight} py-2 text-[14px] mt-2`} disabled={f?.loading} onClick={() => refreshFeed(url)}>Controlla ora</button>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label="Orario abituale delle partite" hint="I comunicati non lo dicono: correggilo sotto partita per partita">
+              <input type="time" className={input} value={feed.time} onChange={(e) => setFeed({ time: e.target.value })} />
+            </Field>
+            <Field label="Campo delle partite in casa"><input className={input} value={feed.place} placeholder="Es. Palazzetto dello sport, Ascea" onChange={(e) => setFeed({ place: e.target.value })} /></Field>
+          </div>
+
+          {upcoming.length > 0 && (
+            <div className="grid gap-2">
+              <div className="text-[14px] font-semibold">Prossime partite del calendario</div>
+              <div className="text-[13px] text-black/55 -mt-1">La data del calendario è indicativa: se si gioca un altro giorno, spostala con «Giorno prima» / «Giorno dopo» (o scegli un'altra data); l'orario e il campo si correggono accanto.</div>
+              {upcoming.map((m) => {
+                const o = feed.fix?.[m.key] || {}
+                const moved = m.calDate && m.date !== m.calDate
+                // back on the calendar date = no correction left
+                const setDate = (d) => setFix(m.key, { date: d === m.calDate ? '' : d })
+                return (
+                  <div key={m.key} className={`rounded-2xl p-3 grid gap-2 ${m.key === nextKey ? 'bg-[#e6f7ef]' : 'bg-black/[.03]'}`}>
+                    <div className="text-[14px]">
+                      <span className="text-black/50">{m.round}ª {m.leg === 'A' ? 'andata' : 'ritorno'} · </span>
+                      <span className="font-semibold">{m.home ? `${c.team || 'Noi'} – ${m.opponent}` : `${m.opponent} – ${c.team || 'Noi'}`}</span>
+                      {m.key === nextKey && <span className="text-[#0f9d6b] font-semibold"> · sulla vetrina</span>}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span className="font-cond font-extrabold text-[22px] leading-tight first-letter:uppercase">{fmtLong(m.date)}</span>
+                      {moved
+                        ? <span className="rounded-full bg-[#ffc93c]/35 text-[#6b4b00] px-2.5 py-0.5 text-[12px] font-semibold">spostata · nel calendario era {fmtLong(m.calDate)}</span>
+                        : <span className="text-[12px] text-black/45">data del calendario</span>}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button className={dayBtn} onClick={() => setDate(shiftDay(m.date, -1))}>‹ Giorno prima</button>
+                      <button className={dayBtn} onClick={() => setDate(shiftDay(m.date, 1))}>Giorno dopo ›</button>
+                      <label className={`${dayBtn} relative cursor-pointer`}>
+                        Altra data…
+                        <input type="date" className="absolute inset-0 opacity-0 cursor-pointer" value={m.date} aria-label="Scegli un'altra data"
+                          onChange={(e) => e.target.value && setDate(e.target.value)} onClick={(e) => e.currentTarget.showPicker?.()} />
+                      </label>
+                      {moved && <button className={`${dayBtn} text-black/60`} onClick={() => setDate(m.calDate)}>Torna al calendario</button>}
+                    </div>
+                    <div className="grid gap-2 grid-cols-[110px_minmax(0,1fr)_auto]">
+                      <input type="time" className={small} value={m.time} onChange={(e) => setFix(m.key, { time: e.target.value })} aria-label="Ora" />
+                      <input className={small} placeholder={m.home ? 'Campo' : 'Campo (in trasferta)'} value={m.place} onChange={(e) => setFix(m.key, { place: e.target.value })} aria-label="Campo" />
+                      {Object.keys(o).length > 0
+                        ? <button className="text-[13px] text-black/55 hover:text-black px-2 min-h-[40px]" title="Data, ora e campo come nel calendario" onClick={() => setFix(m.key, { date: '', time: '', place: '' })}>Ripristina tutto</button>
+                        : <span />}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          )}
+
+          <details className="text-[13px] text-black/55">
+            <summary className="cursor-pointer">Indirizzo dei dati</summary>
+            <input className={`${small} mt-2`} value={feed.url} placeholder={DEFAULT_FEED_URL} onChange={(e) => setFeed({ url: e.target.value.trim() })} />
+          </details>
+        </>
+      )}
+    </Section>
+  )
+}
+
+export function ScoreIt({ m, team, onSave }) {
   const [a, setA] = useState(''); const [b, setB] = useState('')
   const us = team || 'Noi'
   return (
