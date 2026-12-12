@@ -375,6 +375,11 @@
      "date": "2026-12-06"
     }
    ]
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-31-c5-del-11-12-2026/": {
+   "n": 31,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/12/C.U.-n.-31-C5-2026-27.pdf",
+   "rows": []
   }
  }
 }
