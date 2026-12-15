@@ -1,13 +1,13 @@
 {
- "updatedAt": "2026-12-12T08:53:40.877Z",
+ "updatedAt": "2026-12-15T13:23:55.294Z",
  "version": 1,
  "championship": "Serie D Calcio a 5 · Girone F",
  "team": "Parmenidea Ascea 2026",
  "source": {
   "calendar": "https://campania.lnd.it/wp-content/uploads/2026/10/giorne-F.pdf",
   "lastComunicato": {
-   "n": 31,
-   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/12/C.U.-n.-31-C5-2026-27.pdf"
+   "n": 32,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/12/C.U.-n.-32-C5-2026-27.pdf"
   }
  },
  "fixtures": [
@@ -494,9 +494,11 @@
   {
    "round": 6,
    "leg": "A",
-   "date": "2026-12-12",
+   "date": "2026-12-11",
    "home": "Atletico San Gregorio",
-   "away": "Atletico Castel S.Lorenzo"
+   "away": "Atletico Castel S.Lorenzo",
+   "hg": 8,
+   "ag": 1
   },
   {
    "round": 6,
@@ -510,7 +512,9 @@
    "leg": "A",
    "date": "2026-12-12",
    "home": "Casalbuono",
-   "away": "Auletta"
+   "away": "Auletta",
+   "hg": 3,
+   "ag": 11
   },
   {
    "round": 6,
@@ -522,9 +526,11 @@
   {
    "round": 6,
    "leg": "A",
-   "date": "2026-12-12",
+   "date": "2026-12-13",
    "home": "Corleto Monforte",
-   "away": "Romagnano al Monte"
+   "away": "Romagnano al Monte",
+   "hg": 6,
+   "ag": 4
   },
   {
    "round": 6,
@@ -538,7 +544,9 @@
    "leg": "A",
    "date": "2026-12-12",
    "home": "Emilio Pepe",
-   "away": "Pertosana"
+   "away": "Pertosana",
+   "hg": 2,
+   "ag": 3
   },
   {
    "round": 6,
@@ -550,9 +558,11 @@
   {
    "round": 6,
    "leg": "A",
-   "date": "2026-12-12",
+   "date": "2026-12-13",
    "home": "S.C. Porto Infreschi",
-   "away": "Caselle"
+   "away": "Caselle",
+   "hg": 1,
+   "ag": 3
   },
   {
    "round": 6,
@@ -564,9 +574,11 @@
   {
    "round": 6,
    "leg": "A",
-   "date": "2026-12-12",
+   "date": "2026-12-13",
    "home": "Sanrufese",
-   "away": "Parmenidea Ascea 2026"
+   "away": "Parmenidea Ascea 2026",
+   "hg": 3,
+   "ag": 3
   },
   {
    "round": 6,
@@ -999,123 +1011,123 @@
  "standings": [
   {
    "team": "Sanrufese",
-   "pt": 15,
-   "g": 5,
+   "pt": 16,
+   "g": 6,
    "v": 5,
-   "n": 0,
+   "n": 1,
    "p": 0,
-   "gf": 32,
-   "gs": 20
+   "gf": 35,
+   "gs": 23
   },
   {
    "team": "Parmenidea Ascea 2026",
-   "pt": 15,
-   "g": 5,
+   "pt": 16,
+   "g": 6,
    "v": 5,
-   "n": 0,
+   "n": 1,
    "p": 0,
-   "gf": 27,
-   "gs": 15
+   "gf": 30,
+   "gs": 18
   },
   {
    "team": "Pertosana",
-   "pt": 9,
-   "g": 5,
-   "v": 3,
+   "pt": 12,
+   "g": 6,
+   "v": 4,
    "n": 0,
    "p": 2,
-   "gf": 25,
-   "gs": 27
+   "gf": 28,
+   "gs": 29
+  },
+  {
+   "team": "Auletta",
+   "pt": 12,
+   "g": 6,
+   "v": 4,
+   "n": 0,
+   "p": 2,
+   "gf": 40,
+   "gs": 20
   },
   {
    "team": "Caselle",
-   "pt": 9,
-   "g": 5,
-   "v": 3,
+   "pt": 12,
+   "g": 6,
+   "v": 4,
    "n": 0,
    "p": 2,
-   "gf": 49,
-   "gs": 33
+   "gf": 52,
+   "gs": 34
+  },
+  {
+   "team": "Corleto Monforte",
+   "pt": 9,
+   "g": 6,
+   "v": 3,
+   "n": 0,
+   "p": 3,
+   "gf": 27,
+   "gs": 35
   },
   {
    "team": "Romagnano al Monte",
    "pt": 9,
-   "g": 5,
+   "g": 6,
    "v": 3,
-   "n": 0,
-   "p": 2,
-   "gf": 32,
-   "gs": 32
-  },
-  {
-   "team": "Auletta",
-   "pt": 9,
-   "g": 5,
-   "v": 3,
-   "n": 0,
-   "p": 2,
-   "gf": 29,
-   "gs": 17
-  },
-  {
-   "team": "Corleto Monforte",
-   "pt": 6,
-   "g": 5,
-   "v": 2,
    "n": 0,
    "p": 3,
-   "gf": 21,
-   "gs": 31
+   "gf": 36,
+   "gs": 38
+  },
+  {
+   "team": "Atletico San Gregorio",
+   "pt": 6,
+   "g": 6,
+   "v": 2,
+   "n": 0,
+   "p": 4,
+   "gf": 20,
+   "gs": 20
   },
   {
    "team": "Atletico Castel S.Lorenzo",
    "pt": 6,
-   "g": 5,
+   "g": 6,
    "v": 2,
    "n": 0,
-   "p": 3,
-   "gf": 24,
-   "gs": 17
+   "p": 4,
+   "gf": 25,
+   "gs": 25
   },
   {
    "team": "Casalbuono",
    "pt": 6,
-   "g": 5,
+   "g": 6,
    "v": 2,
    "n": 0,
-   "p": 3,
-   "gf": 23,
-   "gs": 25
-  },
-  {
-   "team": "Atletico San Gregorio",
-   "pt": 3,
-   "g": 5,
-   "v": 1,
-   "n": 0,
    "p": 4,
-   "gf": 12,
-   "gs": 19
+   "gf": 26,
+   "gs": 36
   },
   {
    "team": "Emilio Pepe",
    "pt": 3,
-   "g": 5,
+   "g": 6,
    "v": 1,
    "n": 0,
-   "p": 4,
-   "gf": 18,
-   "gs": 32
+   "p": 5,
+   "gf": 20,
+   "gs": 35
   },
   {
    "team": "S.C. Porto Infreschi",
    "pt": 0,
-   "g": 5,
+   "g": 6,
    "v": 0,
    "n": 0,
-   "p": 5,
-   "gf": 15,
-   "gs": 39
+   "p": 6,
+   "gf": 16,
+   "gs": 42
   }
  ]
 }
