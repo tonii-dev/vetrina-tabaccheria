@@ -443,6 +443,63 @@
    "n": 33,
    "pdf": "https://campania.lnd.it/wp-content/uploads/2026/12/C.U.-n.-33-C5-2026-27.pdf",
    "rows": []
+  },
+  "https://campania.lnd.it/comunicato-ufficiale-n-34-c5-del-23-12-2026/": {
+   "n": 34,
+   "pdf": "https://campania.lnd.it/wp-content/uploads/2026/12/C.U.-n.-34-C5-2026-27.pdf",
+   "rows": [
+    {
+     "round": 7,
+     "leg": "A",
+     "home": "AULETTA",
+     "away": "ATLETICO CASTEL S.LORENZO",
+     "hg": 12,
+     "ag": 5,
+     "date": "2026-12-19"
+    },
+    {
+     "round": 7,
+     "leg": "A",
+     "home": "CASELLE",
+     "away": "CASALBUONO",
+     "hg": 12,
+     "ag": 10
+    },
+    {
+     "round": 7,
+     "leg": "A",
+     "home": "EMILIO PEPE",
+     "away": "ATLETICO SAN GREGORIO",
+     "hg": 12,
+     "ag": 1,
+     "date": "2026-12-19"
+    },
+    {
+     "round": 7,
+     "leg": "A",
+     "home": "PARMENIDEA ASCEA 2026",
+     "away": "S.C. PORTO INFRESCHI",
+     "hg": 7,
+     "ag": 5
+    },
+    {
+     "round": 7,
+     "leg": "A",
+     "home": "PERTOSANA",
+     "away": "CORLETO MONFORTE",
+     "hg": 5,
+     "ag": 3
+    },
+    {
+     "round": 7,
+     "leg": "A",
+     "home": "ROMAGNANO AL MONTE",
+     "away": "SANRUFESE",
+     "hg": 2,
+     "ag": 3,
+     "date": "2026-12-18"
+    }
+   ]
   }
  }
 }
